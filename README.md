@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PathTwoFI
 
-## Getting Started
+A personal finance tracker and blog for a couple working toward financial independence (FIRE).
+One app holds the public writing and the private numbers behind it.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Wealthboard**: net worth over time, asset breakdown, cash flow and progress toward a
+  FIRE target
+- **Goals**: set financial goals and track progress against them
+- **Imports**: bring in balances from a balance-sheet file through a mapping wizard, or connect
+  bank accounts through Teller
+- **Privacy controls**: choose which figures, if any, appear publicly
+- **Blog**: rich-text editor (TipTap) with images, tables and task lists, SEO fields and a
+  public feed
+- **Accounts**: email sign-up, password reset and a profile page via Supabase Auth
+
+## Stack
+
+Next.js (App Router) · React · TypeScript · Tailwind CSS · shadcn/ui (Radix) · TipTap ·
+Supabase (Postgres, Auth, Storage) · Teller
+
+## Project layout
+
+```
+app/wealthboard/          public wealth view
+app/dashboard/            private dashboard: metrics, blogs, wealthboard, settings
+app/blog/                 public blog
+app/api/webhooks/         bank connection webhooks
+components/wealthboard/   charts, import wizard, goals, bank connection UI
+supabase/migrations/      schema, RLS policies and functions
+docs/prd.md               product requirements
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+touch .env.local   # add the variables below
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key |
+| `NEXT_PUBLIC_TELLER_APP_ID`, `NEXT_PUBLIC_TELLER_ENVIRONMENT` | Teller Connect (optional) |
+| `TELLER_API_BASE_URL`, `TELLER_SIGNING_SECRET` | Teller API and webhook verification (optional) |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Apply the migrations in `supabase/migrations/` before first run.
